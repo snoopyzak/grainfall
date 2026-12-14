@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  engine:
+    name: Engine (${{ matrix.cxx }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: make test CXX=${{ matrix.cxx }}
+      - name: Tests under AddressSanitizer + UBSan
+        run: make asan CXX=${{ matrix.cxx }}
+      - name: Benchmark
+        run: make bench CXX=${{ matrix.cxx }}
+
+  web:
+    name: WebAssembly + web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Compile engine to WebAssembly (Emscripten in Docker)
+        run: make wasm
+      - name: Type-check and bundle
+        run: cd web && npm ci && npm run build
