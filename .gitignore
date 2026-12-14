@@ -1,0 +1,6 @@
+build/
+node_modules/
+web/dist/
+web/src/wasm/*.mjs
+web/src/wasm/*.wasm
+*.o
