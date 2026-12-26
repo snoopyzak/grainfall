@@ -4,7 +4,7 @@
 
 Paint sand, water, fire, lava, plants, acid and gunpowder, then watch them flow, burn, melt and explode. When you build something good, share it: the whole world fits in a link.
 
-### ▶ [Play it in your browser](https://snoopyzak.github.io/grainfall/)
+### ▶ [Play it in your browser](https://snoopyzak.itch.io/grainfall)
 
 No install and no sign-up. It works on desktop and phones.
 
