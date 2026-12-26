@@ -37,10 +37,12 @@ button, select, input { font: inherit; color: inherit; }
 .brand span { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
 .tagline { margin: 0; color: var(--muted); flex: 1; }
 .gh {
-  color: var(--text); text-decoration: none; padding: 7px 12px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--panel); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 7px;
+  color: #1b1203; font-weight: 700; text-decoration: none; padding: 8px 14px; border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2)); white-space: nowrap;
 }
-.gh:hover { border-color: rgba(255, 183, 3, 0.5); }
+.gh svg { width: 16px; height: 16px; fill: currentColor; }
+.gh:hover { filter: brightness(1.08); }
 
 .layout {
   flex: 1;
